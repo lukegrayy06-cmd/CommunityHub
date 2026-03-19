@@ -1,182 +1,60 @@
 {% extends 'events/base.html' %}
 {% block content %}
 <h2>Upcoming Events</h2>
-{% for event in events %}
 
-<div class="container mt-4">
+<div class="cards-container">
+  {% for event in events %}
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h4 class="fw-bold">{{ event.title }}</h4>
+        <p class="text-muted small">
+          Posted by {{ event.created_by.username }} • {{ event.date }}
+        </p>
+        <p>{{ event.description }}</p>
 
-<div class="card shadow-sm mb-4">
+        {% if event.photo %}
+        <img src="{{ event.photo.url }}" class="img-fluid mb-3">
+        {% endif %}
 
-<div class="card-body">
+        <button class="btn btn-outline-danger like-btn" data-id="{{ event.id }}">
+          ❤️ Like (<span id="likes-count-{{ event.id }}">{{ event.total_likes }}</span>)
+        </button>
 
-<h4 class="fw-bold">{{ event.title }}</h4>
+        <hr>
+        <h6 class="fw-bold">Comments</h6>
+        <p class="mt-2"><b>Liked by:</b>
+          {% for user in event.likes.all %}
+            {{ user.username }}{% if not forloop.last %}, {% endif %}
+          {% empty %}
+            No likes yet
+          {% endfor %}
+        </p>
 
-<p class="text-muted small">
-Posted by {{ event.created_by.username }} • {{ event.date }}
-</p>
+        <hr>
+        <h6>Comments</h6>
+        <ul id="comments-{{ event.id }}" class="list-group">
+          {% for comment in event.comments.all %}
+            <li class="list-group-item d-flex align-items-center">
+              <img src="{{ comment.user.profile.profile_picture.url }}" class="comment-avatar me-2">
+              <div>
+                <strong>{{ comment.user.username }}</strong><br>
+                {{ comment.body }}
+              </div>
+            </li>
+          {% empty %}
+            <li class="list-group-item text-muted">No comments yet</li>
+          {% endfor %}
+        </ul>
 
-<p>{{ event.description }}</p>
+        <input type="text" class="form-control mt-2 comment-input" data-id="{{ event.id }}" placeholder="Write a comment...">
+        <button class="btn btn-success mt-2 comment-btn" data-id="{{ event.id }}">Post Comment</button>
 
-
-{% if event.photo %}
-<img src="{{ event.photo.url }}" class="img-fluid mb-3">
-{% endif %}
-
-<button class="btn btn-outline-danger like-btn" data-id="{{ event.id }}">
-❤️ Like
-(<span id="likes-count-{{ event.id }}">{{ event.total_likes }}</span>)
-</button>
-
-<hr>
-
-<h6 class="fw-bold">Comments</h6>
-
-
-<p class="mt-2">
-
-<b>Liked by:</b>
-
-{% for user in event.likes.all %}
-{{ user.username }}{% if not forloop.last %}, {% endif %}
-{% empty %}
-No likes yet
-{% endfor %}
-
-</p>
-
-
-<hr>
-
-<h6>Comments</h6>
-
-
-<ul id="comments-{{ event.id }}" class="list-group">
-
-{% for comment in event.comments.all %}
-
-<li class="list-group-item d-flex align-items-center">
-
-<img src="{{ comment.user.profile.profile_picture.url }}"
-class="comment-avatar me-2">
-
-<div>
-<strong>{{ comment.user.username }}</strong>
-<br>
-{{ comment.body }}
+        {% if request.user == event.created_by %}
+        <a href="{% url 'delete_event' event.id %}" class="btn btn-danger btn-sm mt-2">Delete Event</a>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
 </div>
 
-</li>
-
-{% empty %}
-
-<li class="list-group-item text-muted">
-No comments yet
-</li>
-
-{% endfor %}
-
-</ul>
-
-
-
-<input type="text"
-class="form-control mt-2 comment-input"
-data-id="{{ event.id }}"
-placeholder="Write a comment...">
-
-<button class="btn btn-success mt-2 comment-btn"
-data-id="{{ event.id }}">
-
-Post Comment
-
-</button>
-
-{% if request.user == event.created_by %}
-
-<a href="{% url 'delete_event' event.id %}"
-class="btn btn-danger btn-sm mt-2">
-
-Delete Event
-
-</a>
-
-{% endif %}
-
-</div>
-
-
-</div>
-
-
-
-{% endfor %}
 {% endblock %}
-
-
-
-<script>
-
-function getCookie(name) {
-let cookieValue = null;
-if (document.cookie && document.cookie !== '') {
-const cookies = document.cookie.split(';');
-for (let i = 0; i < cookies.length; i++) {
-const cookie = cookies[i].trim();
-if (cookie.substring(0, name.length + 1) === (name + '=')) {
-cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-break;
-}
-}
-}
-return cookieValue;
-}
-
-const csrftoken = getCookie('csrftoken');
-
-
-document.querySelectorAll('.comment-btn').forEach(button => {
-
-button.addEventListener('click', function(){
-
-let eventId = this.dataset.id
-
-let input = document.querySelector(`.comment-input[data-id="${eventId}"]`)
-
-let commentText = input.value
-
-
-fetch(`/comment/${eventId}/`, {
-
-method: 'POST',
-
-headers: {
-'Content-Type': 'application/x-www-form-urlencoded',
-'X-CSRFToken': csrftoken
-},
-
-body: `body=${commentText}`
-
-})
-
-.then(response => response.json())
-
-.then(data => {
-
-let commentList = document.getElementById(`comments-${eventId}`)
-
-let newComment = document.createElement('li')
-
-newComment.innerHTML = `<b>${data.username}</b>: ${data.body}`
-
-commentList.appendChild(newComment)
-
-input.value = ""
-
-})
-
-})
-
-})
-
-</script>
-</div>

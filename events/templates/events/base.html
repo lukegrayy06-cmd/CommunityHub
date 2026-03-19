@@ -18,49 +18,56 @@
 
 <style>
 :root {
-    --primary: #4f46e5;
-    --secondary: #06b6d4;
-    --dark: #111827;
-    --light-bg: #f5f7fb;
+    --nav-bg: #1f2937;   /* dark slate */
+    --nav-hover: #374151; /* lighter slate */
+    --accent: #10b981;   /* teal accent */
+    --page-bg: #1e3a47;  /* muted teal background */
 }
 
 body {
     font-family: 'Poppins', sans-serif;
-    background: var(--light-bg);
-    color: #2c3e50;
+    background: var(--page-bg);
+    color: #e5e7eb;
     min-height: 100vh;
 }
 
 /* NAVBAR */
 .navbar-custom {
-    background: linear-gradient(90deg, var(--primary), var(--secondary));
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    background-color: var(--nav-bg);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.navbar-brand {
+    color: #fff !important;
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
 }
 
 .navbar a {
-    color: white !important;
+    color: #e5e7eb !important;
     font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.85rem;
 }
 
 .navbar a:hover {
-    opacity: 0.8;
+    background-color: var(--nav-hover);
+    color: var(--accent) !important;
 }
 
 /* Buttons */
 .btn {
-    border-radius: 25px;
-    transition: all 0.3s ease;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    transition: all 0.2s ease;
 }
 
 .btn:hover {
-    transform: translateY(-2px);
-}
-
-/* Search */
-.search-input {
-    border-radius: 25px;
-    border: none;
-    padding-left: 15px;
+    transform: translateY(-1px);
 }
 
 /* MAIN CONTENT */
@@ -68,50 +75,59 @@ body {
     min-height: 70vh;
 }
 
-/* CARDS */
-.card {
-    border: none;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-    transition: all 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-8px);
-}
-
-/* HERO */
-.hero {
-    height: 60vh;
-    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url("{% block hero_image %}{% endblock %}");
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: white;
-}
-
-.hero h1 {
-    font-size: 3rem;
-    font-weight: 600;
-}
-
 /* FOOTER */
 footer {
-    background: linear-gradient(90deg, var(--primary), var(--secondary));
-    color: white;
+    background-color: var(--nav-bg);
+    color: #e5e7eb;
+    padding: 30px 0;
+    border-top: 2px solid var(--accent);
 }
 
-footer a {
-    color: white;
+footer h5 {
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+footer p {
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    color: #d1d5db;
+}
+
+footer .footer-links {
+    margin-bottom: 12px;
+}
+
+footer .footer-links a {
+    color: #d1d5db;
     text-decoration: none;
-    margin: 0 10px;
+    margin: 0 12px;
+    font-size: 0.85rem;
+    transition: color 0.2s ease;
 }
 
-footer a:hover {
-    text-decoration: underline;
+footer .footer-links a:hover {
+    color: var(--accent);
+}
+
+footer .social-icons a {
+    color: #d1d5db;
+    margin: 0 8px;
+    font-size: 1rem;
+    transition: color 0.2s ease;
+}
+
+footer .social-icons a:hover {
+    color: var(--accent);
+}
+
+footer small {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.75rem;
+    color: #9ca3af;
 }
 </style>
 </head>
@@ -120,71 +136,40 @@ footer a:hover {
 
 <!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
-<div class="container">
-
-<a class="navbar-brand fw-bold" href="{% url 'home' %}">
-    <i class="fa-solid fa-users"></i> CommunityHub
-</a>
-
-<button class="navbar-toggler bg-light" data-bs-toggle="collapse" data-bs-target="#menu">
-    <span class="navbar-toggler-icon"></span>
-</button>
-
-<div class="collapse navbar-collapse" id="menu">
-
-{% if user.is_authenticated %}
-
-<form class="d-flex ms-lg-4 my-2 my-lg-0" method="GET" action="{% url 'home' %}">
-    <input class="form-control me-2 search-input" type="search" name="q" placeholder="Search events...">
-    <button class="btn btn-light">Search</button>
-</form>
-
-<div class="ms-auto">
-
-    <a class="btn btn-outline-light me-2" href="{% url 'add_event' %}">
-        <i class="fa-solid fa-plus"></i> Add Event
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="{% url 'home' %}">
+      <i class="fa-solid fa-users"></i> CommunityHub
     </a>
-
-    <a class="btn btn-outline-light me-2" href="{% url 'profile' %}">
-        <i class="fa-solid fa-user"></i> Profile
-    </a>
-
-    {% if user.is_superuser %}
-    <a class="btn btn-warning me-2" href="{% url 'admin_dashboard' %}">
-        <i class="fa-solid fa-shield"></i> Admin Dashboard
-    </a>
-    {% endif %}
-
-    <form action="{% url 'logout' %}" method="POST" style="display:inline;">
-        {% csrf_token %}
-        <button class="btn btn-danger">
-            <i class="fa-solid fa-right-from-bracket"></i> Logout
-        </button>
-    </form>
-
-{% else %}
-
-    <a class="btn btn-light me-2" href="{% url 'login' %}">
-        <i class="fa-solid fa-right-to-bracket"></i> Login
-    </a>
-
-    <a class="btn btn-success me-2" href="{% url 'signup' %}">
-        <i class="fa-solid fa-user-plus"></i> Sign Up
-    </a>
-
-{% endif %}
-
-    <a class="btn btn-outline-light ms-2" href="{% url 'contact' %}">
-        <i class="fa-solid fa-envelope"></i>
-    </a>
-
-    <a class="btn btn-outline-light ms-2" href="{% url 'about' %}">
-        <i class="fa-solid fa-info"></i>
-    </a>
-
-</div>
-</div>
-</div>
+    <button class="navbar-toggler bg-light" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      {% if user.is_authenticated %}
+      <form class="d-flex ms-lg-4 my-2 my-lg-0" method="GET" action="{% url 'home' %}">
+        <input class="form-control me-2 search-input" type="search" name="q" placeholder="Search events...">
+        <button class="btn btn-light btn-sm">Search</button>
+      </form>
+      {% endif %}
+      <div class="ms-auto d-flex align-items-center">
+        {% if user.is_authenticated %}
+          <a class="btn btn-outline-light btn-sm me-2" href="{% url 'add_event' %}"><i class="fa-solid fa-plus"></i> Add Event</a>
+          <a class="btn btn-outline-light btn-sm me-2" href="{% url 'profile' %}"><i class="fa-solid fa-user"></i> Profile</a>
+          {% if user.is_superuser %}
+          <a class="btn btn-warning btn-sm me-2" href="{% url 'admin_dashboard' %}"><i class="fa-solid fa-shield"></i> Admin Dashboard</a>
+          {% endif %}
+          <form action="{% url 'logout' %}" method="POST" style="display:inline;">
+            {% csrf_token %}
+            <button class="btn btn-danger btn-sm me-2"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+          </form>
+        {% else %}
+          <a class="btn btn-light btn-sm me-2" href="{% url 'login' %}"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+          <a class="btn btn-success btn-sm me-2" href="{% url 'signup' %}"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
+        {% endif %}
+        <a class="btn btn-outline-light btn-sm me-2" href="{% url 'contact' %}"><i class="fa-solid fa-envelope"></i> Contact</a>
+        <a class="btn btn-outline-light btn-sm" href="{% url 'about' %}"><i class="fa-solid fa-info"></i> About</a>
+      </div>
+    </div>
+  </div>
 </nav>
 
 <!-- MAIN -->
@@ -194,22 +179,36 @@ footer a:hover {
 </div>
 
 <!-- FOOTER -->
-<footer class="mt-auto py-4">
-    <div class="container-fluid text-center">
+<footer class="mt-auto">
+    <div class="container text-center">
+        <h5>CommunityHub</h5>
+        <p>Connecting people through events and shared experiences.</p>
 
-        <h5 class="fw-bold">CommunityHub</h5>
-        <p class="mb-2">Connecting people through events and shared experiences.</p>
-
-        <div class="mb-2">
-            <a href="{% url 'about' %}">About</a> |
+        <div class="footer-links">
+            <a href="{% url 'about' %}">About</a>
             <a href="{% url 'contact' %}">Contact</a>
         </div>
 
-        <small>© {{ now.year }} CommunityHub. All rights reserved.</small>
+        <!-- Social icons -->
+        <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
 
+        <small>© {{ now.year }} CommunityHub. All rights reserved.</small>
     </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+

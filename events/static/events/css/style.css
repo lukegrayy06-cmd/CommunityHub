@@ -4,66 +4,33 @@ body{
 }
 
 /* Navbar */
-
 .navbar{
     box-shadow:0 2px 10px rgba(0,0,0,0.1);
 }
 
-/* Event cards */
+/* Event cards container */
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;       /* allows wrapping on smaller screens */
+    gap: 20px;             /* spacing between cards */
+    justify-content: center; /* center them nicely */
+    margin-top: 20px;
+}
 
+/* Event cards */
 .card{
+    flex: 1 1 300px;       /* responsive width: min 300px */
+    max-width: 350px;      /* prevent cards from stretching too wide */
     border:none;
     border-radius:12px;
-}
-
-.card img{
-    border-radius:10px;
-}
-
-/* Like button */
-
-.like-btn{
-    border-radius:20px;
-}
-
-/* Comment input */
-
-.comment-input{
-    border-radius:20px;
-}
-
-/* Comment list */
-
-.list-group-item{
-    border:none;
-    border-bottom:1px solid #eee;
-}
-
-/* Profile picture */
-
-.comment-avatar{
-    width:35px;
-    height:35px;
-    border-radius:50%;
-}
-
-
-.navbar input{
-border-radius:20px;
-}
-
-/* Add Event Page */
-body {
-    background-color: #f4f6f9;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-.card {
-    border-radius: 12px;
     background-color: #ffffff;
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
     padding: 30px;
     border-left: 8px solid #0d6efd; /* blue accent on the left */
+}
+
+.card img{
+    border-radius:10px;
 }
 
 .card h2 {
@@ -76,20 +43,46 @@ body {
     border-radius: 10px;
 }
 
+/* Like button */
+.like-btn{
+    border-radius:20px;
+}
+
+/* Comment input */
+.comment-input{
+    border-radius:20px;
+}
+
+/* Comment list */
+.list-group-item{
+    border:none;
+    border-bottom:1px solid #eee;
+}
+
+/* Profile picture */
+.comment-avatar{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+}
+
+.navbar input{
+    border-radius:20px;
+}
+
+/* Add Event Page */
+.card label {
+    color: #495057; /* dark gray for readability */
+    font-weight: bold;
+}
+
 .btn-primary {
     border-radius: 25px;
     padding: 10px 20px;
     font-weight: bold;
     background-color: #0d6efd; /* Bootstrap blue */
     border: none;
-    font-weight: bold;
     transition: background-color 0.3s ease;
-}
-
-/* Labels */
-.card label {
-    color: #495057; /* dark gray for readability */
-    font-weight: bold;
 }
 
 .btn-primary:hover {
@@ -106,41 +99,4 @@ body {
 .card input:focus, .card textarea:focus {
     border-color: #0b5ed7; /* darker on focus */
     box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
-}
-
-/* Footer styling */
-footer {
-    position: relative;
-    bottom: 0;
-    width: 100%;
-}
-
-footer a {
-    text-decoration: none;
-}
-
-footer a:hover {
-    color: #0d6efd; /* theme primary color on hover */
-}
-/* Footer styling */
-footer {
-    width: 100%;
-    left: 0;
-    bottom: 0;
-}
-
-footer a {
-    text-decoration: none;
-}
-
-footer a:hover {
-    color: #0d6efd; /* matches primary theme color */
-}
-
-.navbar .nav-link:hover {
-    color: #ffc107; /* amber, matches like button color */
-    font-weight: bold;
-}
-.navbar{
-    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
 }
