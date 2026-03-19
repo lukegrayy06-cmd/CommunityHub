@@ -14,5 +14,7 @@ urlpatterns = [
     path('profile/', views.profile, name='profile'),
     path('delete-event/<int:event_id>/', views.delete_event, name='delete_event'),
     path('contact/', views.contact, name='contact'),
-    path('approve-event/<int:event_id>/', views.approve_event, name='approve_event'),  # optional frontend approval
+    path('admin-dashboard/', views.admin_dashboard, name='admin_dashboard'),
+    path('approve-event/<int:event_id>/', views.approve_event, name='approve_event'),
+    path('reject-event/<int:event_id>/', views.reject_event, name='reject_event'),
 ]
